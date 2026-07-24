@@ -1,0 +1,4 @@
+User-agent: *
+Disallow:
+
+Sitemap: https://freeeast.github.io/sitemap.xml
