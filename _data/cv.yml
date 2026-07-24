@@ -1,0 +1,114 @@
+- title: Profile
+  type: map
+  contents:
+    - name: Full name
+      value: Shouwen (Peter) Zheng
+    - name: Research
+      value: Embodied AI, cognitive architectures, long-horizon agents, multimodal and temporal learning
+    - name: Languages
+      value: Mandarin (native); English and Cantonese (advanced)
+
+- title: Education
+  type: time_table
+  contents:
+    - title: M.Sc. in Information Engineering
+      institution: The Chinese University of Hong Kong
+      year: 2025–2026
+      description:
+        - Expected graduation in November 2026
+        - "GPA: 3.70/4.00"
+    - title: B.Sc. (Hons) in Computing
+      institution: The Hong Kong Polytechnic University
+      year: 2021–2025
+      description:
+        - Minor in Applied Mathematics
+        - "Senior-year GPA: 3.71/4.20"
+        - Dean's Honor List, 2024–2025
+
+- title: Research Experience
+  type: time_table
+  contents:
+    - title: Deterministic World
+      institution: AIoT Lab, The Chinese University of Hong Kong
+      year: 2025–present
+      description:
+        - Developing a tick-based Unity and FastAPI environment for long-horizon autonomous-agent research.
+        - Integrating perception, hybrid memory, retrieval, planning, dialogue, reflection, and action.
+        - Evaluating rolling planning, replanning, and local repair in a multi-agent prototype.
+        - "Supervisor: Dr. Di Duan; manuscript under review."
+    - title: RSD-15K
+      institution: Research group of Prof. Qing Li, The Hong Kong Polytechnic University
+      year: 2025
+      description:
+        - Led construction of a user-level suicide-risk dataset with about 15,000 posts from more than 1,200 users.
+        - Designed four-level C-SSRS-aligned annotation, uncertainty handling, and three-annotator voting.
+        - "Achieved Fleiss' κ = 0.7206; DeBERTa-base reached 76% accuracy and 70% Macro-F1."
+    - title: MDF-FOF
+      institution: IEEE BigData Cup
+      year: 2024
+      description:
+        - Led a six-member team on multisource filtering and semantic fusion for low-confidence samples.
+        - Ranked first in predictive accuracy and third overall.
+    - title: Multimodal Emotion Recognition in Conversation
+      institution: The Hong Kong Polytechnic University
+      year: 2024–2025
+      description:
+        - Built GraphSmile experiments on IEMOCAP and MELD with Transformer encoders, gated denoising, dynamic fusion, contrastive loss, and self-distillation.
+        - "Supervisor: Prof. Xiao-Ming Wu."
+
+- title: Publications
+  type: time_table
+  contents:
+    - title: RSD-15K—A Large-Scale User-Level Annotated Dataset for Suicide Risk Detection on Social Media
+      institution: IEEE ICDE Workshops
+      year: 2025
+      description:
+        - "Shouwen Zheng, Yingzhi Tao, and Taiqi Zhou. Pages 190–196."
+        - '<a href="https://doi.org/10.1109/ICDEW67478.2025.00030">DOI</a>'
+    - title: Enhancing Suicide Risk Detection with a Multisource Data Filtering and Fusion Optimization Framework (MDF-FOF)
+      institution: IEEE International Conference on Big Data
+      year: 2024
+      description:
+        - "Shouwen Zheng, Taiqi Zhou, Yingzhi Tao, Junru Chen, Ruofei Wang, and Siyuan Liu. Pages 8581–8590."
+        - '<a href="https://doi.org/10.1109/BigData62323.2024.10825363">DOI</a>'
+
+- title: Industry Experience
+  type: time_table
+  contents:
+    - title: Full-Stack Engineer Intern
+      institution: Edison.ai (Google for Startups), Tokyo
+      year: 2024
+      description:
+        - Built more than 30 REST APIs for an Express and SQLite e-commerce system.
+        - Implemented idempotent Stripe webhooks, order validation, and production deployment with Linux, Nginx, systemd, and HTTPS.
+
+- title: Honors and Awards
+  type: time_table
+  contents:
+    - year: 2025
+      items:
+        - Dean's Honor List, The Hong Kong Polytechnic University
+    - year: 2024
+      items:
+        - Third Place Overall and First Place in Predictive Accuracy, IEEE BigData Cup
+        - PolyU Micro Fund Nominee
+    - year: 2023
+      items:
+        - First Prize, Greater Bay Area Innovation and Entrepreneurship Competition
+        - PolyU Micro Fund Nominee
+
+- title: Technical Skills
+  type: nested_list
+  contents:
+    - title: Programming
+      items:
+        - Python, C/C++, JavaScript, and SQL
+    - title: Machine learning
+      items:
+        - PyTorch, Transformers, graph neural networks, multimodal and temporal learning, contrastive learning
+    - title: Research engineering
+      items:
+        - Dataset curation, annotation design, experiment automation, benchmarking, and reproducible evaluation
+    - title: Systems
+      items:
+        - Linux, Git, Docker, FastAPI, Flask, Node/Express, Unity, and Google Cloud Platform

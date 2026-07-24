@@ -1,0 +1,10 @@
+# this file contains the social media links and usernames of the author
+# the socials will be displayed in the order they are defined here
+# for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
+cv_pdf: /assets/pdf/Peter_Zheng_CV.pdf
+email: zhengsw200304@gmail.com
+github_username: freeeast
+scholar_userid: zx4V94MAAAAJ
+orcid_id: 0009-0004-0501-7714
+dblp_url: https://dblp.org/pid/397/7564
+rss_icon: true
