@@ -15,9 +15,9 @@ Tabular reinforcement learning assigns a separate value to every state or state�
 
 **Function approximation** replaces the table with a parameterized model:
 
-\[
+$$
 \hat q(s,a;\mathbf{w}) \approx q_\pi(s,a).
-\]
+$$
 
 The model might be linear in engineered features, a neural network, or another differentiable function. Its parameters \(\mathbf{w}\) are shared across many inputs, allowing experience from one state–action pair to generalize to similar pairs.
 
@@ -32,15 +32,15 @@ Prediction estimates the value of a fixed policy. Control improves a policy whil
 
 For state-value prediction, an update example has the form
 
-\[
+$$
 S_t \longrightarrow U_t.
-\]
+$$
 
 For action-value control, it becomes
 
-\[
+$$
 (S_t,A_t) \longrightarrow U_t,
-\]
+$$
 
 where \(U_t\) is a target for the true action value \(q_\pi(S_t,A_t)\).
 
@@ -52,18 +52,18 @@ On-policy does not mean “no exploration.” It means that exploration is part 
 
 Suppose the learning objective at time \(t\) is
 
-\[
+$$
 \frac{1}{2}
 \left[
 U_t-\hat q(S_t,A_t;\mathbf{w}_t)
 \right]^2.
-\]
+$$
 
 If \(U_t\) contains another estimate produced by the same parameters, then the target also depends on \(\mathbf{w}_t\). A full gradient would differentiate through both the prediction and the bootstrap target.
 
 A **semi-gradient** method treats the target as fixed and differentiates only the current prediction:
 
-\[
+$$
 \mathbf{w}_{t+1}
 =
 \mathbf{w}_t
@@ -74,7 +74,7 @@ U_t-\hat q(S_t,A_t;\mathbf{w}_t)
 \right]
 \nabla_{\mathbf{w}}
 \hat q(S_t,A_t;\mathbf{w}_t).
-\]
+$$
 
 This is not simply a computational shortcut. It defines the standard TD-style update, but it also means the method is generally not performing gradient descent on a single stationary supervised-learning loss.
 
@@ -82,20 +82,20 @@ This is not simply a computational shortcut. It defines the standard TD-style up
 
 For one-step Sarsa, the target is
 
-\[
+$$
 U_t
 =
 R_{t+1}
 +
 \gamma
 \hat q(S_{t+1},A_{t+1};\mathbf{w}_t).
-\]
+$$
 
 If \(S_{t+1}\) is terminal, its action value is zero and the target reduces to \(R_{t+1}\).
 
 The TD error is
 
-\[
+$$
 \delta_t
 =
 R_{t+1}
@@ -103,11 +103,11 @@ R_{t+1}
 \gamma\hat q(S_{t+1},A_{t+1};\mathbf{w}_t)
 -
 \hat q(S_t,A_t;\mathbf{w}_t),
-\]
+$$
 
 and the update is
 
-\[
+$$
 \mathbf{w}_{t+1}
 =
 \mathbf{w}_t
@@ -115,7 +115,7 @@ and the update is
 \alpha\delta_t
 \nabla_{\mathbf{w}}
 \hat q(S_t,A_t;\mathbf{w}_t).
-\]
+$$
 
 To turn this prediction rule into a control method, Sarsa repeatedly:
 
@@ -158,26 +158,26 @@ Function approximation provides generalization, but it also introduces instabili
 
 One-step Sarsa bootstraps immediately. The \(n\)-step method waits for \(n\) rewards before bootstrapping:
 
-\[
+$$
 G_{t:t+n}
 =
 \sum_{i=1}^{n}\gamma^{i-1}R_{t+i}
 +
 \gamma^n
 \hat q(S_{t+n},A_{t+n};\mathbf{w}_{t+n-1}).
-\]
+$$
 
 If termination occurs before \(t+n\), the return contains rewards only up to the terminal time \(T\):
 
-\[
+$$
 G_{t:T}
 =
 \sum_{i=1}^{T-t}\gamma^{i-1}R_{t+i}.
-\]
+$$
 
 The semi-gradient update is
 
-\[
+$$
 \mathbf{w}_{t+n}
 =
 \mathbf{w}_{t+n-1}
@@ -190,7 +190,7 @@ G_{t:t+n}
 \right]
 \nabla_{\mathbf{w}}
 \hat q(S_t,A_t;\mathbf{w}_{t+n-1}).
-\]
+$$
 
 Indexing conventions vary across presentations, but the idea is stable: use \(n\) observed rewards, then bootstrap if the episode is still active.
 
@@ -207,18 +207,18 @@ Eligibility traces and Sarsa(\(\lambda\)) generalize this idea by averaging many
 
 Discounted return works naturally for episodic problems and is also often used in continuing problems:
 
-\[
+$$
 G_t
 =
 \sum_{k=0}^{\infty}
 \gamma^k R_{t+k+1}.
-\]
+$$
 
 But discounting changes the objective by making distant rewards count less. For a continuing server-control system, traffic signal, or production process, a more direct objective may be the long-run reward per time step.
 
 The **average reward** under policy \(\pi\) is
 
-\[
+$$
 r(\pi)
 =
 \lim_{h\rightarrow\infty}
@@ -227,17 +227,17 @@ r(\pi)
 \left[
 \sum_{t=1}^{h}R_t
 \right].
-\]
+$$
 
 Under suitable ergodicity or unichain assumptions, the policy induces a stationary state distribution \(\mu_\pi\), giving
 
-\[
+$$
 r(\pi)
 =
 \sum_s \mu_\pi(s)
 \sum_a \pi(a\mid s)
 \sum_{s',r}p(s',r\mid s,a)r.
-\]
+$$
 
 The objective is to find a policy with the greatest long-run reward rate.
 
@@ -245,12 +245,12 @@ The objective is to find a policy with the greatest long-run reward rate.
 
 A stationary distribution satisfies
 
-\[
+$$
 \mu_\pi(s')
 =
 \sum_s \mu_\pi(s)
 \sum_a \pi(a\mid s)p(s'\mid s,a).
-\]
+$$
 
 Intuitively, the long-run probability flowing into each state equals its stationary probability mass.
 
@@ -262,20 +262,20 @@ This assumption is important. If a policy can enter separate recurrent regions w
 
 An undiscounted sum of rewards in a continuing task may diverge. Average-reward methods instead center every reward by the policy’s average:
 
-\[
+$$
 R_{t+1}-r(\pi).
-\]
+$$
 
 The **differential return** is formally
 
-\[
+$$
 G_t
 =
 \sum_{k=0}^{\infty}
 \left[
 R_{t+k+1}-r(\pi)
 \right],
-\]
+$$
 
 interpreted under the assumptions that make the corresponding differential values well defined.
 
@@ -289,7 +289,7 @@ Differential values are only identifiable up to an additive constant. Adding the
 
 The differential state-value equation is
 
-\[
+$$
 v_\pi(s)
 =
 \sum_a \pi(a\mid s)
@@ -297,11 +297,11 @@ v_\pi(s)
 \left[
 r-r(\pi)+v_\pi(s')
 \right].
-\]
+$$
 
 For action values,
 
-\[
+$$
 q_\pi(s,a)
 =
 \sum_{s',r}p(s',r\mid s,a)
@@ -310,11 +310,11 @@ r-r(\pi)
 +
 \sum_{a'}\pi(a'\mid s')q_\pi(s',a')
 \right].
-\]
+$$
 
 The corresponding optimality relationship is
 
-\[
+$$
 q_*(s,a)
 =
 \sum_{s',r}p(s',r\mid s,a)
@@ -323,7 +323,7 @@ r-r_*
 +
 \max_{a'}q_*(s',a')
 \right],
-\]
+$$
 
 where \(r_*\) is the optimal average reward.
 
@@ -335,7 +335,7 @@ The average reward is unknown and must be learned along with the action-value pa
 
 The differential Sarsa TD error is
 
-\[
+$$
 \delta_t
 =
 R_{t+1}
@@ -345,11 +345,11 @@ R_{t+1}
 \hat q(S_{t+1},A_{t+1};\mathbf{w}_t)
 -
 \hat q(S_t,A_t;\mathbf{w}_t).
-\]
+$$
 
 The action-value parameters are updated by
 
-\[
+$$
 \mathbf{w}_{t+1}
 =
 \mathbf{w}_t
@@ -357,15 +357,15 @@ The action-value parameters are updated by
 \alpha\delta_t
 \nabla_{\mathbf{w}}
 \hat q(S_t,A_t;\mathbf{w}_t).
-\]
+$$
 
 A common control algorithm updates the average-reward estimate using the same TD error:
 
-\[
+$$
 \bar R_{t+1}
 =
 \bar R_t+\beta\delta_t,
-\]
+$$
 
 where \(\beta>0\) is a second step size.
 
@@ -396,20 +396,20 @@ There is no terminal-state branch because the problem is continuing.
 
 The differential one-step target extends naturally to \(n\) steps:
 
-\[
+$$
 G_{t:t+n}
 =
 \sum_{i=1}^{n}
 \left(R_{t+i}-\bar R_{t+i-1}\right)
 +
 \hat q(S_{t+n},A_{t+n};\mathbf{w}).
-\]
+$$
 
 The method accumulates \(n\) rewards measured relative to the current average-reward estimates and then bootstraps from the action value at step \(t+n\).
 
 The update is
 
-\[
+$$
 \mathbf{w}
 \leftarrow
 \mathbf{w}
@@ -421,7 +421,7 @@ G_{t:t+n}
 \hat q(S_t,A_t;\mathbf{w})
 \right]
 \nabla_{\mathbf{w}}\hat q(S_t,A_t;\mathbf{w}).
-\]
+$$
 
 As in the discounted case, increasing \(n\) decreases immediate reliance on bootstrapping but introduces delay and potentially greater variance.
 
@@ -429,27 +429,27 @@ As in the discounted case, increasing \(n\) decreases immediate reliance on boot
 
 For a linear model,
 
-\[
+$$
 \hat q(s,a;\mathbf{w})
 =
 \mathbf{w}^{\top}\mathbf{x}(s,a),
-\]
+$$
 
 and therefore
 
-\[
+$$
 \nabla_{\mathbf{w}}\hat q(s,a;\mathbf{w})
 =
 \mathbf{x}(s,a).
-\]
+$$
 
 The update simplifies to
 
-\[
+$$
 \mathbf{w}_{t+1}
 =
 \mathbf{w}_t+\alpha\delta_t\mathbf{x}(S_t,A_t).
-\]
+$$
 
 Feature design determines how experience generalizes. State-only features cannot normally distinguish actions; action-value approximation needs features of the state–action pair, often constructed by allocating a separate feature block to each action.
 
@@ -479,7 +479,7 @@ Linear semi-gradient methods have clearer convergence results under restricted p
 
 Function approximation changes reinforcement learning from memorizing isolated values to learning a representation that generalizes. Semi-gradient Sarsa provides the most direct on-policy extension:
 
-\[
+$$
 \text{sample action}
 \rightarrow
 \text{observe TD error}
@@ -487,7 +487,7 @@ Function approximation changes reinforcement learning from memorizing isolated v
 \text{update shared parameters}
 \rightarrow
 \text{improve the same policy}.
-\]
+$$
 
 For episodic problems, discounted one-step or \(n\)-step returns provide the targets. For continuing problems, average-reward methods replace discounted accumulation with performance relative to a learned long-run baseline.
 

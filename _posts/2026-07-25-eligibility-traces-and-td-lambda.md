@@ -23,9 +23,9 @@ An eligibility trace acts like a fading memory:
 
 The trace-decay parameter
 
-\[
+$$
 \lambda \in [0,1]
-\]
+$$
 
 controls how quickly this short-term memory fades. Together with discounting by \(\gamma\), it determines how far credit travels backward through experience.
 
@@ -55,13 +55,13 @@ Let \(S_t\), \(A_t\), and \(R_{t+1}\) denote the state, action, and next reward 
 
 The \(n\)-step return is
 
-\[
+$$
 G_{t:t+n}
 =
 \sum_{k=1}^{n}\gamma^{k-1}R_{t+k}
 +
 \gamma^n V(S_{t+n};\mathbf{w}),
-\]
+$$
 
 provided the episode has not terminated before \(t+n\). If termination occurs, the bootstrap term is omitted.
 
@@ -72,9 +72,9 @@ This target combines:
 
 For \(n=1\),
 
-\[
+$$
 G_{t:t+1}=R_{t+1}+\gamma V(S_{t+1};\mathbf{w}),
-\]
+$$
 
 which is the standard one-step TD target.
 
@@ -84,26 +84,26 @@ As \(n\) grows, the target uses more observed rewards and less bootstrapping. Th
 
 Instead of choosing a single horizon \(n\), the **\(\lambda\)-return** averages returns of many horizons:
 
-\[
+$$
 G_t^\lambda
 =
 (1-\lambda)
 \sum_{n=1}^{\infty}
 \lambda^{n-1}G_{t:t+n}.
-\]
+$$
 
 The weight assigned to the \(n\)-step return is
 
-\[
+$$
 (1-\lambda)\lambda^{n-1}.
-\]
+$$
 
 These weights form a geometric distribution:
 
-\[
+$$
 (1-\lambda)\sum_{n=1}^{\infty}\lambda^{n-1}=1
 \qquad \text{for } 0 \leq \lambda < 1.
-\]
+$$
 
 The construction therefore performs a genuine weighted average. Short returns receive more weight, while the influence of longer returns decays geometrically.
 
@@ -120,7 +120,7 @@ The best \(\lambda\) is task-dependent. Eligibility traces do not eliminate the 
 
 If an episode terminates at time \(T\), all horizons extending beyond termination collapse to the same complete return \(G_t\). The \(\lambda\)-return becomes
 
-\[
+$$
 G_t^\lambda
 =
 (1-\lambda)
@@ -128,7 +128,7 @@ G_t^\lambda
 \lambda^{n-1}G_{t:t+n}
 +
 \lambda^{T-t-1}G_t.
-\]
+$$
 
 This form makes the endpoints easy to verify:
 
@@ -139,7 +139,7 @@ This form makes the endpoints easy to verify:
 
 An offline semi-gradient update using the \(\lambda\)-return is
 
-\[
+$$
 \mathbf{w}_{t+1}
 =
 \mathbf{w}_t
@@ -149,7 +149,7 @@ An offline semi-gradient update using the \(\lambda\)-return is
 G_t^\lambda - V(S_t;\mathbf{w}_t)
 \right]
 \nabla_{\mathbf{w}}V(S_t;\mathbf{w}_t).
-\]
+$$
 
 In the simplest offline formulation, an episode is first generated and the required returns are computed afterward. This makes the forward view useful for theory, but inconvenient for continuing tasks or long episodes.
 
@@ -163,21 +163,21 @@ TD(\(\lambda\)) maintains an eligibility vector \(\mathbf{z}_t\) with the same d
 
 For an **accumulating trace**,
 
-\[
+$$
 \mathbf{z}_{-1}=\mathbf{0},
-\]
+$$
 
-\[
+$$
 \mathbf{z}_t
 =
 \gamma\lambda\mathbf{z}_{t-1}
 +
 \nabla_{\mathbf{w}}V(S_t;\mathbf{w}_t).
-\]
+$$
 
 The one-step TD error is
 
-\[
+$$
 \delta_t
 =
 R_{t+1}
@@ -185,31 +185,31 @@ R_{t+1}
 \gamma V(S_{t+1};\mathbf{w}_t)
 -
 V(S_t;\mathbf{w}_t),
-\]
+$$
 
 where the value of a terminal next state is defined as zero.
 
 The parameter update is
 
-\[
+$$
 \mathbf{w}_{t+1}
 =
 \mathbf{w}_t
 +
 \alpha\delta_t\mathbf{z}_t.
-\]
+$$
 
 The algorithm calculates only a one-step TD error, but that error updates every parameter currently carrying a trace.
 
 Expanding the recursion shows what the trace stores:
 
-\[
+$$
 \mathbf{z}_t
 =
 \sum_{k=0}^{t}
 (\gamma\lambda)^{t-k}
 \nabla_{\mathbf{w}}V(S_k;\mathbf{w}_k).
-\]
+$$
 
 Recent gradients receive high weight. Earlier gradients are exponentially attenuated.
 
@@ -226,23 +226,23 @@ Imagine a dog learning a maze. Its weights encode an increasingly stable map. Du
 
 The equations above use accumulating traces. In a tabular representation, repeatedly visiting a state increases its trace:
 
-\[
+$$
 z_t(s)
 =
 \gamma\lambda z_{t-1}(s)
 +
 \mathbb{1}(S_t=s).
-\]
+$$
 
 A common alternative is a **replacing trace**:
 
-\[
+$$
 z_t(s)=
 \begin{cases}
 1, & s=S_t,\\
 \gamma\lambda z_{t-1}(s), & s\neq S_t.
 \end{cases}
-\]
+$$
 
 Replacing traces prevent repeated visits from driving a tabular trace above one. They can work better in some tasks, particularly when states recur frequently. With function approximation, trace variants require more careful definitions because parameters and features may overlap across states.
 
@@ -250,11 +250,11 @@ Replacing traces prevent repeated visits from driving a tabular trace above one.
 
 When \(\lambda=0\),
 
-\[
+$$
 \mathbf{z}_t
 =
 \nabla_{\mathbf{w}}V(S_t;\mathbf{w}_t).
-\]
+$$
 
 Past gradients disappear immediately, and the method reduces to one-step semi-gradient TD.
 
@@ -268,13 +268,13 @@ The classic equivalence between the forward and backward views is exact in the o
 
 **True online TD(\(\lambda\))** restores an exact step-by-step equivalence for linear function approximation. Let
 
-\[
+$$
 V(S_t;\mathbf{w}_t)=\mathbf{w}_t^\top\mathbf{x}_t,
-\]
+$$
 
 where \(\mathbf{x}_t\) is the feature vector. The method uses a **Dutch trace**:
 
-\[
+$$
 \mathbf{z}_t
 =
 \gamma\lambda\mathbf{z}_{t-1}
@@ -282,11 +282,11 @@ where \(\mathbf{x}_t\) is the feature vector. The method uses a **Dutch trace**:
 \left(
 1-\alpha\gamma\lambda\mathbf{z}_{t-1}^{\top}\mathbf{x}_t
 \right)\mathbf{x}_t.
-\]
+$$
 
 With \(V_{\text{old}}\) storing the previous next-state estimate, its update can be written as
 
-\[
+$$
 \mathbf{w}_{t+1}
 =
 \mathbf{w}_t
@@ -296,7 +296,7 @@ With \(V_{\text{old}}\) storing the previous next-state estimate, its update can
 -
 \alpha
 \left(V_t-V_{\text{old}}\right)\mathbf{x}_t.
-\]
+$$
 
 After the update, \(V_{\text{old}}\) is set to \(V_{t+1}\).
 
@@ -306,7 +306,7 @@ The correction terms account for the fact that the weights are changing online. 
 
 The exact forward-view return depends on future data. For a continuing task, that future never ends. A practical approximation introduces a horizon \(h\):
 
-\[
+$$
 G_{t:h}^{\lambda}
 =
 (1-\lambda)
@@ -314,7 +314,7 @@ G_{t:h}^{\lambda}
 \lambda^{n-1}G_{t:t+n}
 +
 \lambda^{h-t-1}G_{t:h}.
-\]
+$$
 
 The sequence is bootstrapped at the current horizon rather than the end of an episode.
 
@@ -330,13 +330,13 @@ This difference is practical. Knowing that a crossroads is a promising location 
 
 For an on-policy trajectory, the \(n\)-step Sarsa return is
 
-\[
+$$
 G_{t:t+n}
 =
 \sum_{k=1}^{n}\gamma^{k-1}R_{t+k}
 +
 \gamma^n Q(S_{t+n},A_{t+n};\mathbf{w}).
-\]
+$$
 
 The action-value \(\lambda\)-return averages these targets in the same way as the state-value version.
 
@@ -344,7 +344,7 @@ The action-value \(\lambda\)-return averages these targets in the same way as th
 
 Sarsa(\(\lambda\)) is the backward-view on-policy control method. Its TD error is
 
-\[
+$$
 \delta_t
 =
 R_{t+1}
@@ -352,25 +352,25 @@ R_{t+1}
 \gamma Q(S_{t+1},A_{t+1};\mathbf{w}_t)
 -
 Q(S_t,A_t;\mathbf{w}_t).
-\]
+$$
 
 For an accumulating trace,
 
-\[
+$$
 \mathbf{z}_t
 =
 \gamma\lambda\mathbf{z}_{t-1}
 +
 \nabla_{\mathbf{w}}Q(S_t,A_t;\mathbf{w}_t),
-\]
+$$
 
 followed by
 
-\[
+$$
 \mathbf{w}_{t+1}
 =
 \mathbf{w}_t+\alpha\delta_t\mathbf{z}_t.
-\]
+$$
 
 A tabular episodic version is:
 
@@ -401,9 +401,9 @@ for each episode:
 
 The name “Sarsa” comes from the transition tuple
 
-\[
+$$
 (S_t,A_t,R_{t+1},S_{t+1},A_{t+1}).
-\]
+$$
 
 Because the next action is selected from the behavior policy, the method learns the value of that policy, including its exploration.
 
@@ -413,7 +413,7 @@ Eligibility traces can also be combined with off-policy control, but not by blin
 
 **Watkins’s Q(\(\lambda\))** uses the Q-learning TD target
 
-\[
+$$
 \delta_t
 =
 R_{t+1}
@@ -421,7 +421,7 @@ R_{t+1}
 \gamma\max_a Q(S_{t+1},a)
 -
 Q(S_t,A_t).
-\]
+$$
 
 Its traces are typically cleared when the behavior takes a non-greedy action. This prevents later off-policy actions from assigning credit through a trajectory that no longer matches the greedy target policy.
 
@@ -431,22 +431,22 @@ Other algorithms—including Peng’s Q(\(\lambda\)), Tree Backup, and importanc
 
 The discount and trace parameters need not be global constants. They can depend on state, action, or transition:
 
-\[
+$$
 \gamma_t=\gamma(S_t), \qquad
 \lambda_t=\lambda(S_t,A_t).
-\]
+$$
 
 State-dependent discounting provides a clean representation of termination. Setting
 
-\[
+$$
 \gamma(S_{\text{terminal}})=0
-\]
+$$
 
 cuts off the influence of all rewards beyond the terminal transition. Episodic and continuing problems can then be described within a common stream-based formalism.
 
 A recursive form of the state-value \(\lambda\)-return is
 
-\[
+$$
 G_t^\lambda
 =
 R_{t+1}
@@ -457,7 +457,7 @@ R_{t+1}
 +
 \lambda_{t+1}G_{t+1}^\lambda
 \right].
-\]
+$$
 
 The target blends two choices at the next state: bootstrap from the current estimate, or continue following the longer return.
 
@@ -469,13 +469,13 @@ Sarsa follows the single action actually sampled at the next state. This can pro
 
 For action values, its one-step expected target is based on
 
-\[
+$$
 \sum_a \pi(a\mid S_{t+1})Q(S_{t+1},a).
-\]
+$$
 
 One common Tree Backup TD error is
 
-\[
+$$
 \delta_t
 =
 R_{t+1}
@@ -484,11 +484,11 @@ R_{t+1}
 \sum_a \pi(a\mid S_{t+1})Q(S_{t+1},a)
 -
 Q(S_t,A_t).
-\]
+$$
 
 The associated trace decays not only through \(\gamma\lambda\), but also through the target-policy probability of the sampled action:
 
-\[
+$$
 \mathbf{z}_t
 =
 \gamma_t\lambda_t
@@ -496,7 +496,7 @@ The associated trace decays not only through \(\gamma\lambda\), but also through
 \mathbf{z}_{t-1}
 +
 \nabla_{\mathbf{w}}Q(S_t,A_t;\mathbf{w}_t),
-\]
+$$
 
 with indexing conventions varying between presentations.
 

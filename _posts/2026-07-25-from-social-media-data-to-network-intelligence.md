@@ -330,9 +330,9 @@ Two classic models formalize different mechanisms.
 
 In the **Linear Threshold (LT)** model, an inactive node \(v\) becomes active when the total influence from its active neighbors reaches its threshold:
 
-\[
+$$
 \sum_{u \in N(v) \cap A_t} w_{uv} \geq \theta_v,
-\]
+$$
 
 where \(N(v)\) is the neighborhood of \(v\), \(A_t\) is the set of active nodes at time \(t\), \(w_{uv}\) is the influence weight from \(u\) to \(v\), and \(\theta_v\) is the activation threshold.
 
