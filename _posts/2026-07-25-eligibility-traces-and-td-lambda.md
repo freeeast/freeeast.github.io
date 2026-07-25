@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Eligibility Traces: Connecting TD Learning and Monte Carlo Methods"
-date: 2026-07-25 18:00:00 +0800
+date: 2026-03-24 18:00:00 +0800
 description: "An intuitive and mathematical guide to the lambda-return, TD(lambda), Sarsa(lambda), true online methods, and Tree Backup(lambda)."
 tags: [reinforcement-learning, eligibility-traces, temporal-difference-learning, sarsa, machine-learning]
 categories: [research-notes]

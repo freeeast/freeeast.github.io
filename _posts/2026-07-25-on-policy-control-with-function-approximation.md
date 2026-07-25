@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "On-Policy Control with Function Approximation"
-date: 2026-07-25 20:00:00 +0800
+date: 2026-03-20 20:00:00 +0800
 description: "A practical guide to semi-gradient Sarsa, n-step action-value learning, and differential Sarsa for continuing average-reward problems."
 tags: [reinforcement-learning, function-approximation, sarsa, average-reward, temporal-difference-learning]
 categories: [research-notes]
