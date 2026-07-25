@@ -92,6 +92,28 @@ ninja.data = [{
             window.location.href = "/blog/2026/memory-is-not-a-database/";
           
         },
+      },{id: "post-eligibility-traces-connecting-td-learning-and-monte-carlo-methods",
+        
+          title: "Eligibility Traces: Connecting TD Learning and Monte Carlo Methods",
+        
+        description: "An intuitive and mathematical guide to the lambda-return, TD(lambda), Sarsa(lambda), true online methods, and Tree Backup(lambda).",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/eligibility-traces-and-td-lambda/";
+          
+        },
+      },{id: "post-on-policy-control-with-function-approximation",
+        
+          title: "On-Policy Control with Function Approximation",
+        
+        description: "A practical guide to semi-gradient Sarsa, n-step action-value learning, and differential Sarsa for continuing average-reward problems.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/on-policy-control-with-function-approximation/";
+          
+        },
       },{id: "projects-deterministic-world",
           title: 'Deterministic World',
           description: "A long-horizon environment for memory, planning, and social interaction in autonomous agents.",
