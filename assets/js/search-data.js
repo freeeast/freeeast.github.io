@@ -37,7 +37,29 @@ ninja.data = [{
           handler: () => {
             window.location.href = "/cv/";
           },
-        },{id: "post-negative-results-are-design-information",
+        },{id: "post-from-social-media-data-to-network-intelligence",
+        
+          title: "From Social Media Data to Network Intelligence",
+        
+        description: "A practical introduction to social media analytics, social network analysis, centrality, diffusion models, and influence maximization.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/from-social-media-data-to-network-intelligence/";
+          
+        },
+      },{id: "post-social-cognition-learning-and-the-digital-media-brain",
+        
+          title: "Social Cognition, Learning, and the Digital Media Brain",
+        
+        description: "A systems-oriented introduction to levels of behavioral analysis, social learning, the neuroscience of social interaction, and theories of social media.",
+        section: "Posts",
+        handler: () => {
+          
+            window.location.href = "/blog/2026/social-cognition-learning-and-digital-media/";
+          
+        },
+      },{id: "post-negative-results-are-design-information",
         
           title: "Negative Results Are Design Information",
         
@@ -85,8 +107,8 @@ ninja.data = [{
           description: "Multisource filtering and fusion for robust suicide-risk detection under label uncertainty.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/03_mdffof/";
-            },},{id: "projects-graphsmile",
-          title: 'GraphSmile',
+            },},{id: "projects-graphsmileextension",
+          title: 'GraphSmileExtension',
           description: "Multimodal emotion recognition with gated denoising, dynamic fusion, and graph reasoning.",
           section: "Projects",handler: () => {
               window.location.href = "/projects/04_graphsmile/";
