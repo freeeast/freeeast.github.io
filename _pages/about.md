@@ -6,7 +6,7 @@ subtitle: M.Sc. Information Engineering at CUHK · Embodied AI · Long-horizon a
 
 profile:
   align: right
-  image: prof_pic.png
+  image: prof_pic.jpg
   image_circular: false
   more_info: >
     <p>Hong Kong</p>
